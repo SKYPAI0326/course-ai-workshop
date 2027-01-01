@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -571,7 +573,10 @@ figure[data-kind="示意"] .prompt-box.bad .prompt-header,figure[data-kind="互�
 figure[data-kind="示意"] .prompt-box.good .prompt-header,figure[data-kind="互動"] .prompt-box.good .prompt-header{color:var(--c-accent)}
 figure[data-kind="示意"] .prompt-content,figure[data-kind="互動"] .prompt-content{padding:18px 20px;font-size:.85rem;line-height:1.8;color:var(--c-text)}
 figure[data-kind="示意"] .prompt-content .hl,figure[data-kind="互動"] .prompt-content .hl{color:var(--c-accent);font-weight:700}
+figure[data-kind="示意"] .formula-wrap,figure[data-kind="互動"] .formula-wrap{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:32px 36px;margin:28px 0}
 figure[data-kind="示意"] .formula-title,figure[data-kind="互動"] .formula-title{font-size:.7rem;color:var(--c-muted);letter-spacing:1.5px;font-weight:500;margin-bottom:24px}
+figure[data-kind="示意"] .formula-row,figure[data-kind="互動"] .formula-row{display:flex;align-items:flex-start;gap:20px;margin-bottom:20px}
+figure[data-kind="示意"] .formula-row:last-child,figure[data-kind="互動"] .formula-row:last-child{margin-bottom:0}
 figure[data-kind="示意"] .formula-tag,figure[data-kind="互動"] .formula-tag{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:var(--radius);font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-accent);background:rgba(36,94,140,.08);border:1px solid rgba(36,94,140,.2);flex-shrink:0}
 figure[data-kind="示意"] .formula-body,figure[data-kind="互動"] .formula-body{flex:1;padding-top:4px}
 figure[data-kind="示意"] .formula-name,figure[data-kind="互動"] .formula-name{font-size:.9rem;font-weight:700;color:var(--c-text);margin-bottom:4px}
@@ -638,22 +643,40 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
           結尾要提出補償方案。
         </div>
 </div>
-</div></figure><p>左邊的指令少了四個資訊：誰在寫（角色）、字數限制（格式）、關鍵內容（任務細節）、語氣要求（限制）。每缺一個，AI 就必須自己猜，猜錯了就是廢話。</p><p data-kind="眉標">(02)</p><h2><em>RCTF</em> 黃金公式</h2><p>這四個元素構成一個完整的指令框架。不是每次都需要四個全齊，但每次都應該至少想過這四個面向。</p><figure data-kind="示意"><div class="formula-title">RCTF 四元素框架</div></figure><figure data-kind="示意"><div class="formula-tag">R</div></figure><figure data-kind="示意"><div class="formula-body">
+</div></figure><p>左邊的指令少了四個資訊：誰在寫（角色）、字數限制（格式）、關鍵內容（任務細節）、語氣要求（限制）。每缺一個，AI 就必須自己猜，猜錯了就是廢話。</p><p data-kind="眉標">(02)</p><h2><em>RCTF</em> 黃金公式</h2><p>這四個元素構成一個完整的指令框架。不是每次都需要四個全齊，但每次都應該至少想過這四個面向。</p><figure data-kind="示意"><div class="formula-wrap">
+<div class="formula-title">RCTF 四元素框架</div>
+<div class="formula-row">
+<div class="formula-tag">R</div>
+<div class="formula-body">
 <div class="formula-name">Role 角色</div>
 <div class="formula-desc">告訴 AI 它現在是誰。角色決定了回答的知識框架、用語習慣和思考角度。</div>
 <div class="formula-ex">「你是一位有十年經驗的行銷企劃，專注 B2B SaaS 產業」</div>
-</div></figure><figure data-kind="示意"><div class="formula-tag">C</div></figure><figure data-kind="示意"><div class="formula-body">
+</div>
+</div>
+<div class="formula-row">
+<div class="formula-tag">C</div>
+<div class="formula-body">
 <div class="formula-name">Context 任務背景</div>
 <div class="formula-desc">提供充分的情境資訊——對象是誰、目的是什麼、現在的狀況如何。</div>
 <div class="formula-ex">「我要向決策層主管報告 Q3 績效，對方重視數字和風險管控」</div>
-</div></figure><figure data-kind="示意"><div class="formula-tag">T</div></figure><figure data-kind="示意"><div class="formula-body">
+</div>
+</div>
+<div class="formula-row">
+<div class="formula-tag">T</div>
+<div class="formula-body">
 <div class="formula-name">Task 具體任務</div>
 <div class="formula-desc">明確說明要做什麼，包括關鍵訊息點、不能漏掉的內容、語氣要求。</div>
 <div class="formula-ex">「寫一份執行摘要，強調成本節省了 18%，語氣要有說服力但不誇大」</div>
-</div></figure><figure data-kind="示意"><div class="formula-tag">F</div></figure><figure data-kind="示意"><div class="formula-body">
+</div>
+</div>
+<div class="formula-row">
+<div class="formula-tag">F</div>
+<div class="formula-body">
 <div class="formula-name">Format 輸出格式</div>
 <div class="formula-desc">指定輸出的長度、結構、樣式。不說清楚，AI 會自己決定，通常太長。</div>
 <div class="formula-ex">「500字以內，用條列式，三個重點，不要用 markdown 語法」</div>
+</div>
+</div>
 </div></figure><p data-kind="眉標">(03)</p><h2>三個<em>常見錯誤</em>示範</h2><p>以下三個指令是最常見的低效模式，每個都有具體的改法：</p><h3>✗1 太籠統的需求</h3><p>「幫我做市場分析」→ AI 不知道哪個市場、分析什麼面向、給誰看。<br/><br/>改法：加上產業、競爭對手名稱、分析目的。</p><h3>✗2 沒有長度限制</h3><p>沒說字數，AI 傾向給長答案「以求完整」。實際上大多數場景你只需要三個重點。<br/><br/>改法：每次都加「200字以內」或「三點條列」。</p><h3>✗3 不說讀者是誰</h3><p>同樣的內容，給主管看 vs. 給客戶看 vs. 給同事看，措辭完全不同。<br/><br/>改法：「寫給不懂技術的業務主管」或「寫給已熟悉背景的內部團隊」。</p><p data-kind="眉標">(04)</p><h2>建立你的<em>指令模板庫</em></h2><p>最省時的做法，是把你的高頻任務都寫成固定的指令模板。不用每次都從頭想，直接填入變數就好。</p><figure data-kind="示意"><div class="analogy-box">
 <div class="analogy-label">指令模板範例</div>
 <div class="analogy-text">

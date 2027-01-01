@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -549,6 +551,7 @@ a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline
 figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-accent:#245e8c;--radius:4px;--radius-sm:3px;--content-w:780px}
 figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
 figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8;word-break:break-word}
+figure[data-kind="示意"] .meta-row,figure[data-kind="互動"] .meta-row{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:36px}
 figure[data-kind="示意"] .meta-item,figure[data-kind="互動"] .meta-item{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--c-muted)}
 figure[data-kind="示意"] .meta-label,figure[data-kind="互動"] .meta-label{font-weight:500;color:var(--c-text)}
 figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{margin-bottom:64px}
@@ -582,6 +585,7 @@ figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal{opacity:0;
 figure[data-kind="示意"] .reveal.in,figure[data-kind="互動"] .reveal.in{opacity:1;transform:translateY(0)}
 figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{transform-origin:left center;opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.16,1,.3,1);transform:scaleX(.3)}
 figure[data-kind="示意"] .section-rule.in,figure[data-kind="互動"] .section-rule.in{opacity:1;transform:scaleX(1)}
+figure[data-kind="示意"] .meta-row,figure[data-kind="互動"] .meta-row{animation:fadeUp .45s .36s ease both}
 figure[data-kind="示意"] .sdot,figure[data-kind="互動"] .sdot{width:6px;height:6px;border-radius:50%;background:var(--c-border);cursor:pointer;transition:background .3s,transform .3s;border:none;padding:0}
 figure[data-kind="示意"] .sdot.active,figure[data-kind="互動"] .sdot.active{background:var(--c-accent);transform:scale(1.5)}
 @media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal,figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{opacity:1!important;transform:none!important;transition:none!important}}
@@ -617,7 +621,11 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <main data-正文="" id="main"><p data-kind="導言">SESSION 6 · 個人 AI 工作系統整合
 </p><p data-kind="導言">工作坊
 
-</p><h1>個人系統整合工作坊+ 30 天計畫</h1><p data-kind="導言">90 分鐘工作坊。把過去 5 個 Session 學到的所有工具和方法整合成一套屬於你的 AI 工作系統，並制定 30 天落地計畫。</p><figure data-kind="示意"><div class="meta-item"><span class="meta-label">時間</span>90 分鐘</div></figure><figure data-kind="示意"><div class="meta-item"><span class="meta-label">形式</span>個人獨立作業 + 小組分享</div></figure><figure data-kind="示意"><div class="meta-item"><span class="meta-label">產出</span>個人 AI 系統藍圖一份</div></figure><p data-kind="眉標">Workshop Flow</p><h2>工作坊<em>流程</em></h2><p>四個階段，從盤點現有資產到描繪整合系統，最後說給別人聽——說清楚是理解的最好檢驗。</p><figure data-kind="示意"><div class="flow-list">
+</p><h1>個人系統整合工作坊+ 30 天計畫</h1><p data-kind="導言">90 分鐘工作坊。把過去 5 個 Session 學到的所有工具和方法整合成一套屬於你的 AI 工作系統，並制定 30 天落地計畫。</p><figure data-kind="示意"><div class="meta-row">
+<div class="meta-item"><span class="meta-label">時間</span>90 分鐘</div>
+<div class="meta-item"><span class="meta-label">形式</span>個人獨立作業 + 小組分享</div>
+<div class="meta-item"><span class="meta-label">產出</span>個人 AI 系統藍圖一份</div>
+</div></figure><p data-kind="眉標">Workshop Flow</p><h2>工作坊<em>流程</em></h2><p>四個階段，從盤點現有資產到描繪整合系統，最後說給別人聽——說清楚是理解的最好檢驗。</p><figure data-kind="示意"><div class="flow-list">
 <div class="flow-card">
 <div class="flow-num">1</div>
 <div class="flow-body">
